@@ -12,30 +12,27 @@ terraform/
 ├── lambda_src/
 │   ├── func1/
 │   │   ├── handler.py
-│   │   └── handler.zip     ← Auto-zipped using null_resource
+│   │   └── handler.zip          ← Auto-zipped using null_resource
 │   ├── func2/
 │   │   ├── handler.py
 │   │   └── handler.zip
+│   ├── iam_policy/
+│   |    ├── lambda_basic.json   ← Basic Lambda execution policy
+│   |    └── lambda_exec.json    ← Trust policy for IAM role
+│   ├── tfvars/
+│   |    └── terraform.tfvars    ← Dynamic input for Lambda module
+│   ├── iam.tf                   ← Reads policy files and creates IAM role
+│   ├── provider.tf              ← AWS + LocalStack config
+│   ├── variables.tf             ← Global variables
+│   ├── ziphandler.tf            ← Compresses handler.py files into ZIP
+│   ├── main.tf                  ← Invokes Lambda module in a loop
+│   └── output.tf                ← Outputs useful resource names/ARNs
 │
-├── iam_policy/
-│   ├── lambda_basic.json   ← Basic Lambda execution policy
-│   └── lambda_exec.json    ← Trust policy for IAM role
-│
-├── tfvars/
-│   └── terraform.tfvars    ← Dynamic input for Lambda module
-│
-├── modules/
-│   └── lambda/             ← Reusable Lambda module
-│       ├── main.tf
-│       ├── outputs.tf
-│       └── variable.tf
-│
-├── iam.tf                  ← Reads policy files and creates IAM role
-├── provider.tf             ← AWS + LocalStack config
-├── variables.tf            ← Global variables
-├── ziphandler.tf           ← Compresses handler.py files into ZIP
-├── main.tf                 ← Invokes Lambda module in a loop
-└── output.tf               ← Outputs useful resource names/ARNs
+└── modules/
+    └── lambda/                  ← Reusable Lambda module
+        ├── main.tf
+        ├── outputs.tf
+        └── variable.tf
 ```
 
 ---
