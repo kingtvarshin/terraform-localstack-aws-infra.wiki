@@ -42,3 +42,13 @@ IAM roles can be created using input-driven GitHub Actions:
 Run LocalStack with if creating and testing it locally[not for github actions]:
 ```bash
 docker run --rm -it -p 4566:4566 -p 4571:4571 -v //var/run/docker.sock:/var/run/docker.sock localstack/localstack
+```
+then create tfvars file like below
+```bash
+aws_access_key     = "test"
+aws_secret_key     = "test"
+region             = "us-east-1"
+assume_role_policy = "iam_role_policy/batch_operation_policy.json"
+iam_role_name      = "batch_op_role"
+```
+terraform init, validate, plan, apply should run under folder terraform/iam_src/
